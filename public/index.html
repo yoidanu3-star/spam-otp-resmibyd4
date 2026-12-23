@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101114"><title>Nova AI — Chat & Image Generator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><div class="brand-icon">✦</div><span>nova<span class="muted">.ai</span></span></div>
+  <button class="new-chat" id="newChat">＋&nbsp; Chat baru</button>
+  <div class="side-label">MENU</div>
+  <button class="nav active" data-mode="chat"><span>◉</span> Chat AI</button>
+  <button class="nav" data-mode="image"><span>✧</span> Generate gambar</button>
+  <div class="side-bottom"><div class="status-dot"></div><span id="statusText">Memeriksa koneksi…</span></div>
+</aside>
+<main class="main">
+<header class="topbar"><button class="mobile-menu" id="menuBtn">☰</button><div><div class="top-title" id="pageTitle">Chat AI</div><div class="top-sub">Asisten kecerdasan buatan</div></div><div class="top-pill"><i></i> AI Workspace</div></header>
+<section class="chat-view" id="chatView">
+  <div class="welcome" id="welcome"><div class="spark">✦</div><p class="eyebrow">YOUR AI ASSISTANT</p><h1>Apa yang ingin<br>kamu <span>ketahui?</span></h1><p class="welcome-sub">Tanyakan apa saja. Saya siap membantu kamu menemukan jawaban dan ide baru.</p>
+  <div class="suggestions"><button class="suggestion">💡&nbsp; Berikan ide bisnis online</button><button class="suggestion">🧠&nbsp; Jelaskan teknologi AI</button><button class="suggestion">✍️&nbsp; Buatkan contoh website</button></div></div>
+  <div class="messages" id="messages"></div>
+  <div class="composer-wrap"><form id="chatForm" class="composer"><textarea id="chatInput" rows="1" placeholder="Ketik pesan untuk Nova AI..." maxlength="20000"></textarea><button class="send" type="submit" aria-label="Kirim">↑</button></form><div class="disclaimer">AI dapat membuat kesalahan. Periksa kembali informasi penting.</div></div>
+</section>
+<section class="image-view hidden" id="imageView"><div class="image-heading"><div class="spark">✧</div><p class="eyebrow">AI IMAGE STUDIO</p><h1>Ubah ide menjadi<br><span>karya visual.</span></h1><p class="welcome-sub">Tulis deskripsi gambar yang ingin kamu buat.</p></div>
+<form id="imageForm" class="image-form"><label for="imagePrompt">DESKRIPSI GAMBAR</label><textarea id="imagePrompt" rows="4" placeholder="Contoh: Kota futuristik saat matahari terbenam, cinematic lighting, detail tinggi..." maxlength="4000"></textarea><div class="image-controls"><select id="imageSize"><option value="1024x1024">Persegi · 1024×1024</option><option value="1536x1024">Landscape · 1536×1024</option><option value="1024x1536">Portrait · 1024×1536</option></select><button class="generate" type="submit" id="generateBtn">✦ Generate gambar</button></div></form><div id="imageResult" class="image-result"></div></section>
+</main></div>
+<script src="/app.js"></script>
+</body></html>
