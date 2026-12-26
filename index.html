@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090a0f">
+  <meta name="description" content="DC Drama Cina — portal untuk menjelajahi drama Asia melalui iQIYI.">
+  <title>DC — Drama Cina</title>
+  <style>
+    :root{--bg:#090a0f;--panel:#14151d;--panel2:#1b1c25;--red:#ed263f;--text:#f7f7fa;--muted:#a6a7b2;--line:#2a2b35}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+    a{color:inherit;text-decoration:none}
+    .topbar{height:72px;padding:0 clamp(16px,5vw,72px);display:flex;align-items:center;justify-content:space-between;gap:18px;background:rgba(10,11,16,.94);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10;backdrop-filter:blur(14px)}
+    .brand{display:flex;align-items:baseline;gap:10px;font-weight:950;letter-spacing:1px}
+    .brand b{font-size:29px}.brand b span{color:var(--red)}.brand small{font-size:10px;letter-spacing:2px;color:#c5c5ce}
+    nav{display:flex;align-items:center;gap:22px;color:#d5d5dc;font-size:13px;font-weight:700}
+    nav a:hover{color:#ff6478}
+    .nav-cta,.button{display:inline-flex;align-items:center;justify-content:center;background:var(--red);color:white;padding:12px 17px;border-radius:8px;font-size:12px;font-weight:900;border:1px solid var(--red)}
+    .hero{margin:24px clamp(12px,4vw,56px);min-height:370px;padding:clamp(26px,6vw,70px);border:1px solid #47202a;border-radius:18px;display:flex;align-items:center;overflow:hidden;position:relative;background:radial-gradient(ellipse at 82% 25%,#81203477,transparent 38%),linear-gradient(110deg,#14151d 0%,#211019 58%,#390e1a 100%)}
+    .hero:after{content:"DC";position:absolute;right:5%;top:50%;transform:translateY(-50%);font-size:clamp(150px,29vw,340px);font-weight:1000;letter-spacing:-20px;color:#ffffff08;pointer-events:none}
+    .hero-content{max-width:650px;position:relative;z-index:1}
+    .eyebrow{color:#ff6478;font-size:11px;font-weight:900;letter-spacing:3px;margin-bottom:17px}
+    h1{font-size:clamp(42px,7vw,76px);line-height:.98;letter-spacing:-3px;margin:0 0 18px;font-weight:1000}
+    h1 span{color:var(--red)}
+    .hero p{color:#c1c1ca;line-height:1.8;max-width:540px;font-size:15px;margin:0 0 25px}
+    .actions{display:flex;flex-wrap:wrap;gap:11px}
+    .button.secondary{background:#ffffff0a;border-color:#ffffff35}
+    .section{padding:16px clamp(16px,5vw,72px) 36px}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:17px}
+    .kicker{color:#ff6478;font-size:10px;font-weight:900;letter-spacing:2px}
+    h2{font-size:24px;margin:5px 0 0}
+    .section-head p{color:var(--muted);font-size:12px;margin:0}
+    .feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+    .feature{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:13px;padding:20px;min-height:155px}
+    .feature .icon{font-size:25px;margin-bottom:14px}
+    .feature h3{font-size:15px;margin:0 0 7px}
+    .feature p{font-size:12px;line-height:1.65;color:var(--muted);margin:0}
+    .source-panel{border:1px solid var(--line);border-radius:15px;background:var(--panel);padding:clamp(20px,4vw,32px);display:flex;align-items:center;justify-content:space-between;gap:22px}
+    .source-panel h3{margin:0 0 8px;font-size:20px}
+    .source-panel p{color:var(--muted);font-size:13px;line-height:1.7;margin:0;max-width:620px}
+    .source-actions{display:flex;flex-wrap:wrap;gap:10px;flex-shrink:0}
+    .notice{margin-top:15px;color:#888a96;font-size:11px;line-height:1.7}
+    .floating{position:fixed;right:16px;bottom:17px;z-index:9;display:flex;flex-direction:column;gap:9px}
+    .floating a{background:#191a23;border:1px solid #3a3b45;border-radius:30px;padding:12px 15px;font-size:11px;font-weight:900;box-shadow:0 7px 24px #0008}
+    .floating a:first-child{background:var(--red);border-color:var(--red)}
+    footer{border-top:1px solid var(--line);padding:25px clamp(16px,5vw,72px);display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:#888a96;font-size:11px}
+    @media(max-width:760px){.topbar{height:62px;padding:0 13px}.brand b{font-size:24px}.brand small{font-size:8px;letter-spacing:1px}nav{gap:10px;font-size:11px}nav .hide-mobile{display:none}.nav-cta{padding:10px 11px;font-size:10px}.hero{margin:14px 10px;min-height:340px;padding:25px 20px}.hero p{font-size:13px}.feature-grid{grid-template-columns:1fr}.section{padding:14px 13px 27px}.section-head{align-items:start;flex-direction:column}.source-panel{align-items:flex-start;flex-direction:column}.source-actions{width:100%}.source-actions .button{flex:1}.floating{right:9px;bottom:10px}.floating a{padding:10px 12px;font-size:10px}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="DC Drama Cina"><b>DC<span>.</span></b><small>DRAMA CINA</small></a>
+    <nav aria-label="Navigasi utama">
+      <a href="#beranda">Beranda</a>
+      <a href="#fitur" class="hide-mobile">Fitur</a>
+      <a href="#sumber" class="hide-mobile">Streaming</a>
+      <a class="nav-cta" href="https://www.iq.com/drama?lang=id_id" target="_blank" rel="noopener noreferrer">BUKA DRAMA ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="beranda">
+      <div class="hero-content">
+        <div class="eyebrow">YOUR ASIAN DRAMA DESTINATION</div>
+        <h1>DRAMA <span>CINA.</span></h1>
+        <p>Masuk ke dunia kisah romantis, kerajaan, fantasi, hingga modern. Temukan drama pilihan dan lanjutkan pengalaman menonton melalui platform streaming resminya.</p>
+        <div class="actions">
+          <a class="button" href="https://www.iq.com/drama?lang=id_id" target="_blank" rel="noopener noreferrer">JELAJAHI DRAMA ↗</a>
+          <a class="button secondary" href="#sumber">TENTANG STREAMING</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="fitur">
+      <div class="section-head">
+        <div><div class="kicker">DC EXPERIENCE</div><h2>Satu pintu menuju drama favorit</h2></div>
+        <p>Desain ringan · Mobile friendly</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature"><div class="icon">🎬</div><h3>Jelajahi Drama</h3><p>Buka katalog drama iQIYI dan telusuri judul yang tersedia langsung dari sumber aslinya.</p></article>
+        <article class="feature"><div class="icon">▶️</div><h3>Pemutaran Resmi</h3><p>Pemutaran, akun, ketersediaan episode, dan ketentuan akses tetap ditangani oleh iQIYI.</p></article>
+        <article class="feature"><div class="icon">📱</div><h3>Komunitas DC</h3><p>Hubungi developer atau kunjungi channel WhatsApp untuk informasi dan pembaruan.</p></article>
+      </div>
+    </section>
+
+    <section class="section" id="sumber">
+      <div class="section-head">
+        <div><div class="kicker">OFFICIAL CONTENT SOURCE</div><h2>Lanjutkan ke iQIYI</h2></div>
+      </div>
+      <div class="source-panel">
+        <div>
+          <h3>Drama tersedia di iQIYI</h3>
+          <p>DC adalah portal tampilan independen. Tombol di bawah membuka halaman drama iQIYI pada tab baru. Situs ini tidak mengambil, menyimpan, atau memutar ulang video iQIYI di dalam halaman DC.</p>
+        </div>
+        <div class="source-actions">
+          <a class="button" href="https://www.iq.com/drama?lang=id_id" target="_blank" rel="noopener noreferrer">BUKA IQIYI ↗</a>
+          <a class="button secondary" href="https://www.iq.com/" target="_blank" rel="noopener noreferrer">SITUS RESMI ↗</a>
+        </div>
+      </div>
+      <p class="notice">Catatan: DC bukan situs resmi atau afiliasi iQIYI. Logo, katalog, pemutar, akun, dan seluruh konten iQIYI tetap menjadi milik dan berada di bawah kendali pemilik layanan masing-masing.</p>
+    </section>
+  </main>
+
+  <aside class="floating" aria-label="Kontak DC">
+    <a href="https://wa.me/628133802763" target="_blank" rel="noopener noreferrer">DEVELOPER ↗</a>
+    <a href="https://whatsapp.com/channel/0029Vb9z96oJf05XJWekaY1a" target="_blank" rel="noopener noreferrer">CHANNEL WA ↗</a>
+  </aside>
+
+  <footer>
+    <span>© 2026 DC — DRAMA CINA</span>
+    <span>Independent drama discovery portal</span>
+  </footer>
+</body>
+</html>
